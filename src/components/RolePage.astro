@@ -56,7 +56,6 @@ const projects = page.projects.map((p, i) => {
   };
 });
 const allStills = projects.flatMap((p) => p.stills.map((s) => s.src));
-const contact = site.about.contacts[0];
 ---
 
 <BaseLayout title={page.role} description={page.description}>
@@ -103,15 +102,6 @@ const contact = site.about.contacts[0];
       </div>
     </section>
   ))}
-
-  <footer class="bottom">
-    {contact && (
-      <p class="contacts">
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
-      </p>
-    )}
-  </footer>
 
   {allStills.length > 0 && <Lightbox items={allStills} title={`${site.name} — ${page.role}`} />}
 </BaseLayout>
@@ -199,25 +189,6 @@ const contact = site.about.contacts[0];
     }
   }
 
-  .bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1.6rem;
-    padding: 0 3.2rem 4rem;
-  }
-
-  .contacts {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.4rem;
-    margin: 0;
-    font-size: var(--copy-size);
-    line-height: var(--copy-lh);
-    letter-spacing: var(--copy-ls);
-  }
-
   @media (max-width: 680px) {
     .top {
       padding: 2rem 2rem 0;
@@ -246,10 +217,6 @@ const contact = site.about.contacts[0];
     /* Phones: three across, portrait frames included. */
     .still {
       grid-column: span var(--phone-span, 2);
-    }
-
-    .bottom {
-      padding: 0 2rem 4rem;
     }
   }
 </style>

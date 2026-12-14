@@ -101,7 +101,6 @@ const allPhotos = series.flatMap((s) => [
   ...s.gallery.map((p) => p.src),
   ...s.rows.flatMap((r) => r.shots).map((p) => p.src),
 ]);
-const contact = site.about.contacts[0];
 ---
 
 <BaseLayout title={photo.role} description={photo.description}>
@@ -162,15 +161,6 @@ const contact = site.about.contacts[0];
       </div>
     </section>
   ))}
-
-  <footer class="bottom">
-    {contact && (
-      <p class="contacts">
-        <a href={`mailto:${contact.email}`}>{contact.email}</a>
-        <a href={`tel:${contact.phone.replace(/\s+/g, '')}`}>{contact.phone}</a>
-      </p>
-    )}
-  </footer>
 
   {allPhotos.length > 0 && <Lightbox items={allPhotos} title={`${site.name} — ${photo.role}`} />}
 
@@ -296,25 +286,6 @@ const contact = site.about.contacts[0];
     }
   }
 
-  .bottom {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 1.6rem;
-    padding: 0 3.2rem 4rem;
-  }
-
-  .contacts {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-end;
-    gap: 0.4rem;
-    margin: 0;
-    font-size: var(--copy-size);
-    line-height: var(--copy-lh);
-    letter-spacing: var(--copy-ls);
-  }
-
   @media (max-width: 680px) {
     .top {
       padding: 2rem 2rem 0;
@@ -352,10 +323,6 @@ const contact = site.about.contacts[0];
       width: var(--pw);
       margin-left: var(--pml);
       margin-top: var(--pmt);
-    }
-
-    .bottom {
-      padding: 0 2rem 4rem;
     }
   }
 </style>

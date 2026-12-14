@@ -9,11 +9,6 @@ export interface Social {
   url: string;
 }
 
-export interface Contact {
-  email: string;
-  phone: string;
-}
-
 export const site = {
   name: 'ILYA ARZHINOVSKY',
   role: 'CINEMATOGRAPHER',
@@ -37,12 +32,12 @@ export const site = {
 
   // An empty url hides the icon.
   socials: [
-    { type: 'instagram', url: 'https://www.instagram.com/ilyaarzh/' },
-    { type: 'facebook', url: '' },
-    { type: 'vimeo', url: 'https://vimeo.com/ilyaarzh' },
-    { type: 'youtube', url: '' },
     { type: 'telegram', url: 'https://t.me/ilyaarzh' },
+    { type: 'instagram', url: 'https://www.instagram.com/ilyaarzh/' },
     { type: 'email', url: 'mailto:arzhinovsk@gmail.com' },
+    { type: 'vimeo', url: 'https://vimeo.com/ilyaarzh' },
+    { type: 'facebook', url: '' },
+    { type: 'youtube', url: '' },
   ] as Social[],
 
   about: {
@@ -53,12 +48,12 @@ export const site = {
       name: 'Ilya Arzhinovsky',
       // One string per paragraph; links may be written as <a href="…">…</a>.
       bio: [
-        'I’m Ilya Arzhinovsky, a cinematographer based in Moscow. In 2026 I graduated from GITR Film & Television School.',
-        'I enjoy every part of the process: digging for references, talking through ideas, drawing storyboards, building lighting plans. Prep and location scouts are a special kind of love for me. And then there’s the shoot, the part I love most.',
-        'I’m drawn to a living camera and natural, honest images, but I never stick to one look. I enjoy moving between very different visual worlds, and that range is what you’ll find in my work. I also have a soft spot for film and have shot on 8mm a handful of times.',
-        'I work across commercials, music videos, fashion, narrative and documentary.',
-        'Alongside cinematography I also work as a <a href="/colorist">colorist</a> and <a href="/gaffer">gaffer</a>, and shoot <a href="/photo">photography</a>.',
-        'Based in Moscow. Available for projects in other cities and countries.',
+        'I’m Ilya Arzhinovsky, a cinematographer based in Moscow. I graduated from film school, where I studied cinematography.',
+        'I love the whole process of making a film. Digging through references, talking through ideas, sketching storyboards and figuring out how to light a scene. I particularly enjoy prep and scouting locations. But my favorite part is still being on set.',
+        'I’m drawn to natural, honest images and a camera that feels alive, but I never stick to one look. I love exploring different visual styles, and you’ll see that range throughout my work. I also have a soft spot for film and have shot a few projects on 8mm.',
+        'I shoot commercials, music videos, fashion films, narrative films and documentaries.',
+        'I also work as a <a href="/colorist">colorist</a> and <a href="/gaffer">gaffer</a>, and <a href="/photo">shoot stills</a>.',
+        'Available for projects worldwide.',
       ],
     },
     representedBy: {
@@ -67,7 +62,6 @@ export const site = {
       url: '',
       logo: '', // empty -> SOON 204/70
     },
-    contacts: [{ email: 'arzhinovsk@gmail.com', phone: '+7 968 428 50 70' }] as Contact[],
   },
 
   projectNav: false,
